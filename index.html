@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tese: Developer Portal → Tribo Bradesco as a Service</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0A0C;
+    --bg2: #111116;
+    --bg3: #18181F;
+    --border: #26262E;
+    --border2: #32323C;
+    --red: #CC092F;
+    --red-dim: rgba(204,9,47,0.12);
+    --red-dim2: rgba(204,9,47,0.06);
+    --text: #E8E8F0;
+    --text-muted: #7A7A90;
+    --text-dim: #4A4A5A;
+    --accent: #CC092F;
+    --green: #2DD4A0;
+    --green-dim: rgba(45,212,160,0.10);
+    --amber: #F0A030;
+    --amber-dim: rgba(240,160,48,0.10);
+    --blue: #4E9FE5;
+    --blue-dim: rgba(78,159,229,0.10);
+    --purple: #A07BF0;
+    --purple-dim: rgba(160,123,240,0.10);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 48px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(204,9,47,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cover-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--red);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  .cover-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 800;
+    line-height: 1.05;
+    max-width: 900px;
+    margin-bottom: 24px;
+  }
+
+  .cover-title em {
+    font-style: normal;
+    color: var(--red);
+  }
+
+  .cover-sub {
+    font-size: 18px;
+    color: var(--text-muted);
+    max-width: 620px;
+    line-height: 1.6;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .cover-meta {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .cover-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .cover-meta-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  .cover-meta-value {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  /* ── LAYOUT ── */
+  .doc {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 32px 120px;
+  }
+
+  /* ── TESE SUMÁRIO ── */
+  .thesis-box {
+    margin: 72px 0 56px;
+    border: 1px solid var(--red);
+    border-radius: 4px;
+    padding: 36px 40px;
+    background: var(--red-dim2);
+    position: relative;
+  }
+
+  .thesis-box::before {
+    content: 'TESE CENTRAL';
+    position: absolute;
+    top: -11px;
+    left: 28px;
+    background: var(--bg);
+    padding: 0 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--red);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .thesis-box p {
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .thesis-box strong {
+    color: var(--red);
+    font-weight: 600;
+  }
+
+  /* ── SEÇÕES ── */
+  .section {
+    margin-bottom: 72px;
+  }
+
+  .section-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--red);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    line-height: 1.2;
+  }
+
+  .section-body {
+    color: #C8C8D8;
+    line-height: 1.8;
+  }
+
+  .section-body p + p {
+    margin-top: 16px;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 56px 0;
+  }
+
+  /* ── ARGUMENTO CARD ── */
+  .arg-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .arg {
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: var(--bg2);
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .arg:hover {
+    border-color: var(--border2);
+  }
+
+  .arg-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px 28px;
+    cursor: pointer;
+  }
+
+  .arg-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--red);
+    flex-shrink: 0;
+    margin-top: 3px;
+    letter-spacing: 0.05em;
+  }
+
+  .arg-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    flex: 1;
+    line-height: 1.3;
+  }
+
+  .arg-body {
+    padding: 0 28px 24px 68px;
+    color: #B0B0C4;
+    line-height: 1.8;
+    font-size: 14.5px;
+  }
+
+  .arg-body p + p { margin-top: 12px; }
+
+  /* ── HIGHLIGHT INLINE ── */
+  .hl {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .hl-red { color: var(--red); font-weight: 600; }
+  .hl-green { color: var(--green); font-weight: 500; }
+  .hl-amber { color: var(--amber); font-weight: 500; }
+
+  /* ── QUOTE ── */
+  .quote {
+    border-left: 3px solid var(--red);
+    padding: 16px 24px;
+    margin: 28px 0;
+    background: var(--red-dim2);
+    border-radius: 0 3px 3px 0;
+  }
+
+  .quote p {
+    font-size: 15px;
+    color: #D0D0E0;
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  .quote-attr {
+    margin-top: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-style: normal;
+  }
+
+  /* ── MATRIX ── */
+  .matrix {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 28px 0;
+    font-size: 13.5px;
+  }
+
+  .matrix th {
+    background: var(--bg3);
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 10px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border2);
+  }
+
+  .matrix td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    color: #B8B8CC;
+    vertical-align: top;
+    line-height: 1.6;
+  }
+
+  .matrix tr:last-child td { border-bottom: none; }
+
+  .matrix .topic-col {
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    font-style: normal;
+  }
+
+  .tag-red { background: var(--red-dim); color: var(--red); }
+  .tag-green { background: var(--green-dim); color: var(--green); }
+  .tag-amber { background: var(--amber-dim); color: var(--amber); }
+  .tag-blue { background: var(--blue-dim); color: var(--blue); }
+  .tag-purple { background: var(--purple-dim); color: var(--purple); }
+
+  /* ── RISK BLOCK ── */
+  .risk-block {
+    border: 1px solid var(--amber);
+    border-radius: 3px;
+    background: var(--amber-dim);
+    padding: 24px 28px;
+    margin: 28px 0;
+  }
+
+  .risk-block-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--amber);
+    margin-bottom: 14px;
+    letter-spacing: 0.02em;
+  }
+
+  .risk-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .risk-list li {
+    font-size: 13.5px;
+    color: #C0C0A8;
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .risk-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--amber);
+    font-size: 10px;
+    top: 3px;
+  }
+
+  /* ── CONCLUSÃO ── */
+  .conclusion {
+    border: 1px solid var(--green);
+    border-radius: 3px;
+    background: var(--green-dim);
+    padding: 36px 40px;
+    position: relative;
+  }
+
+  .conclusion::before {
+    content: 'CONCLUSÃO EXECUTIVA';
+    position: absolute;
+    top: -11px;
+    left: 28px;
+    background: var(--bg);
+    padding: 0 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--green);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .conclusion p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #D0E8DC;
+  }
+
+  .conclusion p + p { margin-top: 16px; }
+
+  .conclusion strong { color: var(--green); font-weight: 600; }
+
+  /* ── FOOTNOTE ── */
+  .footnote {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  .toc {
+    margin: 56px 0;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 24px 28px;
+    background: var(--bg2);
+  }
+
+  .toc-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .toc-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .toc-list li a {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    text-decoration: none;
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+    transition: color 0.15s;
+  }
+
+  .toc-list li a:hover { color: var(--text); }
+
+  .toc-list li a .toc-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 600px) {
+    .cover { padding: 60px 24px; }
+    .doc { padding: 0 20px 80px; }
+    .arg-body { padding-left: 24px; }
+    .thesis-box { padding: 28px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ CAPA ═══════════════════════════ -->
+<div class="cover">
+  <div class="cover-label">Documento Estratégico · Tribo Open Platform · Bradesco</div>
+  <h1 class="cover-title">Por que o <em>Developer Portal</em> deve estar na Tribo <em>Bradesco as a Service</em></h1>
+  <p class="cover-sub">Tese executiva para embasar o posicionamento organizacional do Developer Portal como componente nativo da estratégia BaaS — e não um ativo de governança genérico.</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">Autor</span>
+      <span class="cover-meta-value">Head de Tecnologia · Open Platform</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">Audiência</span>
+      <span class="cover-meta-value">Liderança Executiva · Revisão de Estrutura Tribal</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">Versão</span>
+      <span class="cover-meta-value">v1 · Julho 2025</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">Classificação</span>
+      <span class="cover-meta-value">Confidencial · Uso Interno</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ DOCUMENTO ═══════════════════════════ -->
+<div class="doc">
+
+  <!-- TESE CENTRAL -->
+  <div class="thesis-box">
+    <p>O Developer Portal não é um canal de publicação de documentação técnica. É o <strong>produto de entrada</strong> da estratégia Bradesco as a Service — a interface entre o banco e qualquer parceiro que deseje consumir, distribuir ou compor sobre as APIs do Bradesco. Separar o Portal da Tribo BaaS seria o equivalente a separar o checkout da plataforma de e-commerce: <strong>o canal é o produto</strong>, e o produto só tem valor se quem o constrói entende profundamente o que está sendo entregue por trás dele.</p>
+  </div>
+
+  <!-- ÍNDICE -->
+  <div class="toc">
+    <div class="toc-label">Estrutura do argumento</div>
+    <ul class="toc-list">
+      <li><a href="#arg1"><span class="toc-num">01</span> Mandato compartilhado: o Portal executa a estratégia BaaS, não a descreve</a></li>
+      <li><a href="#arg2"><span class="toc-num">02</span> Acoplamento operacional: feedback loop entre produto e experiência</a></li>
+      <li><a href="#arg3"><span class="toc-num">03</span> O parceiro é o cliente do BaaS — e o Portal é o seu front-door</a></li>
+      <li><a href="#arg4"><span class="toc-num">04</span> DX como vantagem competitiva, não como recurso compartilhado</a></li>
+      <li><a href="#arg5"><span class="toc-num">05</span> Governança de API é transversal; experiência de API não é</a></li>
+      <li><a href="#arg6"><span class="toc-num">06</span> Analogias de mercado: como Stripe, Twilio e Plaid organizam isso</a></li>
+      <li><a href="#arg7"><span class="toc-num">07</span> Os riscos concretos de separar Portal de BaaS</a></li>
+      <li><a href="#conclusao"><span class="toc-num">→</span> Conclusão executiva</a></li>
+    </ul>
+  </div>
+
+  <!-- ARGUMENTO 1 -->
+  <div class="section" id="arg1">
+    <div class="section-eyebrow">Argumento 01</div>
+    <h2 class="section-title">Mandato compartilhado: o Portal executa a estratégia BaaS, não a descreve</h2>
+
+    <div class="arg-grid">
+      <div class="arg">
+        <div class="arg-header">
+          <span class="arg-num">1.1</span>
+          <span class="arg-title">O mandato da Tribo BaaS é "Bradesco como plataforma componível"</span>
+        </div>
+        <div class="arg-body">
+          <p>A Tribo Bradesco as a Service existe para <span class="hl">transformar o banco de distribuidor de produtos em substrato de plataforma financeira</span>. Isso significa que qualquer empresa — fintech, varejista, seguradora, marketplace — deve ser capaz de embutir capacidades do Bradesco nos seus próprios produtos sem precisar de relacionamento bancário completo.</p>
+          <p>Esse mandato não se realiza apenas com APIs bem construídas. Ele se realiza quando um desenvolvedor consegue, de forma autônoma e em menos de dez minutos, entender o que o Bradesco oferece, autenticar-se, executar um request de sandbox e decidir se vai construir sobre aquela capacidade. <span class="hl-red">O Developer Portal é o local onde essa decisão acontece.</span></p>
+        </div>
+      </div>
+
+      <div class="arg">
+        <div class="arg-header">
+          <span class="arg-num">1.2</span>
+          <span class="arg-title">A Tribo Integração Digital tem um mandato diferente — e igualmente legítimo</span>
+        </div>
+        <div class="arg-body">
+          <p>A Integração Digital cuida de <span class="hl">como as APIs existem dentro do Bradesco</span>: governança, catálogo interno, políticas de segurança, ciclo de vida, IIG. É uma plataforma de sustentação — ela garante que as APIs sejam criadas com qualidade, consistência e conformidade regulatória.</p>
+          <p>Esse mandato é aplicado a <em>todo o Bradesco</em>, não apenas ao BaaS. Por isso a Integração Digital opera como fundação horizontal. <span class="hl-red">Mas fundação não é front-door.</span> Um catálogo interno de APIs bem governado é condição necessária, não suficiente, para que um desenvolvedor externo queira construir sobre o Bradesco.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote">
+      <p>"O Developer Portal não documenta o produto. O Developer Portal <em>é</em> o produto — é onde o parceiro decide se vai integrar ou vai embora."</p>
+      <div class="quote-attr">— Análise interna · Head de Open API & BaaS · Benchmark DX · Maio 2026</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ARGUMENTO 2 -->
+  <div class="section" id="arg2">
+    <div class="section-eyebrow">Argumento 02</div>
+    <h2 class="section-title">Acoplamento operacional: o feedback loop entre produto e experiência</h2>
+
+    <div class="arg-grid">
+      <div class="arg">
+        <div class="arg-header">
+          <span class="arg-num">2.1</span>
+          <span class="arg-title">O time que constrói o produto precisa ouvir diretamente quem o consome</span>
+        </div>
+        <div class="arg-body">
+          <p>No BaaS, o "usuário final" é o desenvolvedor do parceiro. <span class="hl">O produto APIs de crédito, pagamento, câmbio, consórcio só gera valor se o desenvolvedor consegue integrá-lo.</span> Isso significa que o sinal de qualidade do produto não é apenas uptime e latência — é <em>time-to-first-call</em>, NPS do desenvolvedor, taxa de conclusão do onboarding, volume de chamadas de suporte.</p>
+          <p>Esses sinais precisam chegar em tempo real para o time que decide o que construir a seguir. Se o Portal estiver em outra tribo, esse ciclo de feedback passa por uma barreira organizacional. O que deveria levar horas leva semanas. <span class="hl-red">No ritmo de um ecossistema de parceiros, semanas são eternidades.</span></p>
+        </div>
+      </div>
+
+      <div class="arg">
+        <div class="arg-header">
+          <span class="arg-num">2.2</span>
+          <span class="arg-title">Sandbox, SDKs e documentação evoluem junto com o produto — não depois</span>
+        </div>
+        <div class="arg-body">
+          <p>Cada vez que o BaaS lança um novo produto ou versiona uma API, <span class="hl">a sandbox, os code examples, o changelog e a documentação precisam estar prontos no mesmo deploy</span>. Não após aprovação de outra tribo. Não na próxima sprint de outra equipe.</p>
+          <p>A sincronização entre capacidade de produto e capacidade de experiência é tão crítica quanto a sincronização entre backend e frontend no desenvolvimento de software. Desacoplar esses times por fronteira tribal é criar débito técnico de experiência sistematicamente.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ARGUMENTO 3 -->
+  <div class="section" id="arg3">
+    <div class="section-eyebrow">Argumento 03</div>
+    <h2 class="section-title">O parceiro é o cliente do BaaS — e o Portal é o seu front-door</h2>
+
+    <div class="arg-grid">
+      <div class="arg">
+        <div class="arg-header">
+          <span class="arg-num">3.1</span>
+          <span class="arg-title">O Developer Portal não serve o "desenvolvedor genérico" — serve o parceiro BaaS</span>
+        </div>
+        <div class="arg-body">
+          <p>Há uma diferença crucial entre um portal que publica APIs para conformidade regulatória (Open Finance obrigatório) e um portal que converte desenvolvedores em parceiros ativos da plataforma. <span class="hl">O segundo é um ativo comercial, não um ativo de compliance.</span></p>
+          <p>O parceiro que chega ao Developer Portal do Bradesco as a Service está avaliando: a cobertura de produtos disponíveis, a qualidade da documentação, a maturidade da sandbox, o modelo de precificação, o programa de parceiros. <span class="hl-red">Todas essas decisões são decisões do BaaS — não da governança de API.</span></p>
+        </div>
+      </div>
+
+      <div class="arg">
+        <div class="arg-header">
+          <span class="arg-num">3.2</span>
+          <span class="arg-title">A jornada de parceiros começa e termina no Portal — com escala do BaaS</span>
+        </div>
+        <div class="arg-body">
+          <p>A jornada completa — da descoberta à integração em produção — inclui: cadastro self-service, onboarding automatizado, geração de API Keys, acesso à sandbox, acesso ao Business Portal por vertical de negócio, escalada de plano, e programa Explorer → Partner → Premier. <span class="hl">Essa é a jornada de aquisição de parceiros do BaaS.</span></p>
+          <p>Transferir a titularidade dessa jornada para uma tribo cujo mandato é governança interna cria um desalinhamento estrutural: a tribo responsável pelo crescimento do ecossistema não controla o ponto de entrada desse ecossistema.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote">
+      <p>"O ponto crítico atual é escalar o número e a qualidade de parceiros integrados. Isso exige uma estratégia clara de onboarding, proposta de valor de APIs e capacidade de suporte técnico a terceiros."</p>
+      <div class="quote-attr">— Persona Head Open Platform · Bradesco · Prioridades Estratégicas 2026</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ARGUMENTO 4 -->
+  <div class="section" id="arg4">
+    <div class="section-eyebrow">Argumento 04</div>
+    <h2 class="section-title">DX como vantagem competitiva — não como recurso compartilhado</h2>
+
+    <div class="section-body">
+      <p>O benchmark atual posiciona o Bradesco em <span class="hl-red">45/100</span> no DX Score global — abaixo do Itaú (62) e da média do setor bancário brasileiro (54). A Aarin, dentro do próprio grupo Bradesco, pontua 78/100. A meta é atingir 82/100 em 18 meses, posicionando o Bradesco como referência nacional em DX bancário.</p>
+      <p>Essa diferença não é tecnológica. É filosófica. <span class="hl">Para o Stripe, o portal é o produto. Para o Bradesco atual, o portal é suporte ao produto.</span> A transformação dessa mentalidade exige que o time responsável pelo Portal seja o mesmo time com skin in the game do produto — que perde quando o parceiro abandona o onboarding e ganha quando o Time-to-First-Call cai de 47 minutos para menos de 8.</p>
+    </div>
+
+    <table class="matrix" style="margin-top:28px">
+      <thead>
+        <tr>
+          <th>Dimensão DX</th>
+          <th>Bradesco Atual</th>
+          <th>Meta v2.0</th>
+          <th>Quem decide</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="topic-col">Time-to-First-Call</td>
+          <td><span class="tag tag-red">47 min</span></td>
+          <td><span class="tag tag-green">&lt; 8 min</span></td>
+          <td>Tribo BaaS — produto define a sandbox e o onboarding</td>
+        </tr>
+        <tr>
+          <td class="topic-col">Sandbox self-service</td>
+          <td><span class="tag tag-red">Ausente</span></td>
+          <td><span class="tag tag-green">Q4/2026</span></td>
+          <td>Tribo BaaS — produto define os dados sintéticos e os cenários</td>
+        </tr>
+        <tr>
+          <td class="topic-col">SDKs oficiais</td>
+          <td><span class="tag tag-red">Ausente</span></td>
+          <td><span class="tag tag-green">Java, Python, Node</span></td>
+          <td>Tribo BaaS — SDKs espelham o contrato de API do produto</td>
+        </tr>
+        <tr>
+          <td class="topic-col">AI Native / MCP Server</td>
+          <td><span class="tag tag-amber">Planejado</span></td>
+          <td><span class="tag tag-green">Líder vs. Stripe</span></td>
+          <td>Tribo BaaS — capacidade diferenciadora do ecossistema</td>
+        </tr>
+        <tr>
+          <td class="topic-col">Cobertura de Produtos</td>
+          <td><span class="tag tag-amber">23% das APIs</span></td>
+          <td><span class="tag tag-green">Consórcio, Seguros, Débito Veicular</span></td>
+          <td>Tribo BaaS — roadmap de exposição de produtos é decisão de plataforma</td>
+        </tr>
+        <tr>
+          <td class="topic-col">Developer NPS</td>
+          <td><span class="tag tag-red">Não medido</span></td>
+          <td><span class="tag tag-green">&gt; 40</span></td>
+          <td>Tribo BaaS — KPI primário do ecossistema de parceiros</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="section-body" style="margin-top:16px">
+      <p>Cada uma dessas dimensões é uma decisão de <span class="hl">produto de plataforma</span>, não de governança de API. A melhoria do DX Score depende de autonomia de execução — de um time que não precisa pedir aprovação para lançar um código de exemplo novo ou versionar um guia de migração.</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ARGUMENTO 5 -->
+  <div class="section" id="arg5">
+    <div class="section-eyebrow">Argumento 05</div>
+    <h2 class="section-title">Governança de API é transversal; experiência de API não é</h2>
+
+    <div class="arg-grid">
+      <div class="arg">
+        <div class="arg-header">
+          <span class="arg-num">5.1</span>
+          <span class="arg-title">A Integração Digital governa o que existe — o BaaS governa o que é exposto</span>
+        </div>
+        <div class="arg-body">
+          <p>Há uma distinção precisa entre dois planos de atuação:</p>
+          <p><span class="hl">Plano de existência</span> (Integração Digital): catálogo interno, padrões de design de API, políticas de segurança, ciclo de vida, IIG, conformidade regulatória. Aplicado a todas as APIs do Bradesco — retail, wholesale, seguros, corretagem.</p>
+          <p><span class="hl">Plano de exposição</span> (BaaS): quais APIs são expostas externamente, em qual granularidade, com qual modelo de precificação, para qual segmento de parceiro, com qual SLA publicado, com qual narrativa de produto. Esse plano é propriedade da estratégia de plataforma — e portanto do BaaS.</p>
+          <p>O Developer Portal opera exclusivamente no plano de exposição. <span class="hl-red">Colocá-lo sob tutela do plano de existência confunde esses dois mandatos.</span></p>
+        </div>
+      </div>
+
+      <div class="arg">
+        <div class="arg-header">
+          <span class="arg-num">5.2</span>
+          <span class="arg-title">O catálogo público não é o catálogo interno — e a diferença é estratégica</span>
+        </div>
+        <div class="arg-body">
+          <p>O catálogo interno de APIs gerenciado pela Integração Digital reflete <em>o que o Bradesco tem</em>. O catálogo público do Developer Portal reflete <em>o que o Bradesco quer que o mercado consuma</em>. São listas diferentes, com critérios diferentes, curadas por times com objetivos diferentes.</p>
+          <p>A curadoria do catálogo público envolve decisões comerciais: priorização por vertical de mercado, agrupamento por jornada de parceiro ("conectar conta", "processar pagamento", "originar crédito"), posicionamento competitivo frente a Aarin e Itaú. <span class="hl">Essas são decisões de go-to-market, não de governança técnica.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ARGUMENTO 6 -->
+  <div class="section" id="arg6">
+    <div class="section-eyebrow">Argumento 06</div>
+    <h2 class="section-title">Analogias de mercado: como Stripe, Twilio e Plaid organizam isso</h2>
+
+    <div class="section-body">
+      <p>Os três portais de referência global — Stripe (96/100), Twilio (91/100) e Plaid (88/100) — têm em comum uma decisão organizacional deliberada: <span class="hl">o developer portal é tratado como produto de primeira classe, co-localizado com o produto de plataforma, com OKRs, roadmap e NPS próprios.</span></p>
+    </div>
+
+    <table class="matrix" style="margin-top:20px">
+      <thead>
+        <tr>
+          <th>Empresa</th>
+          <th>Modelo organizacional</th>
+          <th>Resultado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="topic-col">Stripe</td>
+          <td>Portal pertence ao time de Developer Experience, dentro da organização de produto da plataforma. Não existe separação entre produto de API e experiência de API.</td>
+          <td><span class="tag tag-green">96/100 DX Score · TtFC 8 min · 72 NPS</span></td>
+        </tr>
+        <tr>
+          <td class="topic-col">Twilio</td>
+          <td>Developer Relations e Portal operam como produto, com squad dedicado co-localizado no time de plataforma. Programa Twilio Champions é uma extensão do Portal.</td>
+          <td><span class="tag tag-green">91/100 DX Score · 8 SDKs · 12k Discord</span></td>
+        </tr>
+        <tr>
+          <td class="topic-col">Plaid</td>
+          <td>Portal organizado por <em>jornada de parceiro</em>, não por domínio técnico. A narrativa do produto é propriedade do time de produto, não de um time de documentação separado.</td>
+          <td><span class="tag tag-green">88/100 DX Score · Referência em UX financeira</span></td>
+        </tr>
+        <tr>
+          <td class="topic-col">Aarin (Grupo Bradesco)</td>
+          <td>Developer Portal construído como produto de plataforma. Co-localizado com a estratégia de BaaS do grupo.</td>
+          <td><span class="tag tag-amber">78/100 DX Score · Supera Bradesco atual em 33 pontos</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="section-body" style="margin-top:16px">
+      <p>A Aarin é o caso mais próximo e mais revelador: <span class="hl">dentro do próprio conglomerado Bradesco, a empresa que tratou o portal como produto de plataforma já superou o banco em 33 pontos de DX Score.</span> Se o Bradesco replicar o mesmo modelo organizacional — Portal separado da estratégia de produto —, a distância vai se ampliar, não se fechar.</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ARGUMENTO 7 — RISCOS -->
+  <div class="section" id="arg7">
+    <div class="section-eyebrow">Argumento 07</div>
+    <h2 class="section-title">Os riscos concretos de separar Portal de BaaS</h2>
+
+    <div class="risk-block">
+      <div class="risk-block-title">⚠ Riscos organizacionais se o Portal migrar para outra tribo</div>
+      <ul class="risk-list">
+        <li><strong>Perda de velocidade de time-to-market:</strong> cada lançamento de produto BaaS exigirá coordenação cross-tribal para atualizar documentação, sandbox e SDKs — introduzindo latência estrutural no ecossistema de parceiros.</li>
+        <li><strong>Desalinhamento de OKRs:</strong> o KPI de Developer NPS e Time-to-First-Call ficará em uma tribo que não controla o produto que está sendo avaliado. A tribo de governança será responsável por um resultado que não pode influenciar diretamente.</li>
+        <li><strong>Fragmentação da jornada de parceiros:</strong> a jornada do parceiro — da descoberta ao contrato — cruzará fronteiras tribais, criando gargalos de priorização e conflitos de roadmap.</li>
+        <li><strong>Erosão da vantagem competitiva em MCP/AI Native:</strong> o diferencial estratégico identificado no benchmark — Bradesco liderando Stripe em AI Native via MCP Server — exige integração profunda entre capacidade de produto e experiência. Tribos separadas inviabilizam essa integração.</li>
+        <li><strong>Risco de regressão no DX Score:</strong> sem ownership claro do resultado de DX, o target de 82/100 em 18 meses perde o time accountable. A Aarin continuará avançando; o Bradesco ficará para trás.</li>
+        <li><strong>Perda de contexto acumulado:</strong> o desenvolvimento do Portal v2.0 acumulou conhecimento técnico e estratégico específico do ecossistema BaaS — arquitetura de micro frontends, design system, modelo de segurança FAPI, padrões de sandbox. Migrar o Portal significa migrar esse contexto para um time que precisará reconstruí-lo.</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- CONCLUSÃO -->
+  <div class="section" id="conclusao">
+    <div class="section-eyebrow">Posição Final</div>
+    <h2 class="section-title">Conclusão executiva</h2>
+
+    <div class="conclusion">
+      <p>O Developer Portal pertence à Tribo Bradesco as a Service porque <strong>ele executa a estratégia de plataforma — não a descreve</strong>. É o produto que converte desenvolvedores em parceiros, que reduz o custo de integração, que diferencia o Bradesco da Aarin e do Itaú na disputa pelo ecossistema de APIs financeiras.</p>
+      <p>A Tribo Integração Digital tem um mandato igualmente crítico e complementar: garantir que as APIs que existem dentro do Bradesco sejam íntegras, seguras e governadas. Esse mandato é horizontal e estruturante — e por isso mesmo não pode ser o mesmo mandato de quem precisa mover rápido para conquistar parceiros externos.</p>
+      <p><strong>A proposta não é diminuir a Integração Digital. É respeitar os dois mandatos em sua especificidade.</strong> Governança interna é fundação. Experiência externa é produto. Fundação e produto precisam de equipes com objetivos diferentes, OKRs diferentes e velocidades diferentes.</p>
+      <p>O modelo correto é o de interface clara entre as duas tribos: a Integração Digital define os padrões que as APIs precisam seguir; o BaaS decide quais APIs são expostas, como são apresentadas e com qual experiência são consumidas. O Developer Portal é o ativo onde essa decisão de exposição se materializa — e por isso deve permanecer onde a estratégia de exposição é tomada: na Tribo Bradesco as a Service.</p>
+    </div>
+  </div>
+
+  <!-- RODAPÉ -->
+  <div class="footnote">
+    <p>Bradesco S.A. · Tecnologia Open Platform · Documento de posicionamento estratégico · Classificação: Confidencial · Uso interno restrito</p>
+    <p style="margin-top:6px">Referências: Developer Portal Global Benchmark v1.0 (Mai/2026) · BaaS Execution Plan · Persona Head Open Platform · Análises de arquitetura BaaS BAAS-ARCH-001/002/003</p>
+  </div>
+
+</div>
+</body>
+</html>
